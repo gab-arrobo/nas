@@ -63,7 +63,7 @@ func TestLadnToModels(t *testing.T) {
 // nineSingleByteDnns builds 9 concatenated [len][DNN] entries with single-character DNNs "0".."8"
 func nineSingleByteDnns() []uint8 {
 	var buf []uint8
-	for i := 0; i < 9; i++ {
+	for i := range 9 {
 		buf = append(buf, 0x01, byte('0'+i))
 	}
 	return buf

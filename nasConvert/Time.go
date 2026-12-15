@@ -22,7 +22,7 @@ func LocalTimeZoneToNas(timezone string) (nasTimezone nasType.LocalTimeZone) {
 		time += (10 * 4) // expressed in quarters of an hour
 	}
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		if int(timezone[2]) == (i + 0x30) {
 			time += i * 4
 		}

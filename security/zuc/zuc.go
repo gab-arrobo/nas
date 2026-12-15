@@ -92,7 +92,7 @@ func (lfsr *Lfsr) lfsrWithInitialisationMode(u uint32) {
 
 	// Calculate the new value of f
 	f := lfsr.s[0]
-	for i := 0; i < len(shifts); i++ {
+	for i := range shifts {
 		v := mulByPow2(lfsr.s[indices[i]], shifts[i])
 		f = addM(f, v)
 	}
@@ -115,7 +115,7 @@ func (lfsr *Lfsr) lfsrWithWorkMode() {
 
 	// Calculate the new value of f
 	f := lfsr.s[0]
-	for i := 0; i < len(shifts); i++ {
+	for i := range shifts {
 		v := mulByPow2(lfsr.s[indices[i]], shifts[i])
 		f = addM(f, v)
 	}
@@ -172,7 +172,7 @@ func makeU31(a byte, b uint32, c byte) uint32 {
 
 // initialization function
 func (lfsr *Lfsr) initialization(key, iv []byte, brc *Brc, fr *Fr) {
-	for i := 0; i < 16; i++ {
+	for i := range 16 {
 		lfsr.s[i] = makeU31(key[i], ek_d[i], iv[i])
 	}
 
@@ -192,7 +192,7 @@ func generateKeystream(keystreamLen int, lfsr *Lfsr, brc *Brc, fr *Fr) (pKeystre
 	fr.F(*brc) // discard the output of F
 	lfsr.lfsrWithWorkMode()
 
-	for i := 0; i < keystreamLen; i++ {
+	for i := range keystreamLen {
 		brc.bitReorganization(*lfsr)
 		pKeystream[i] = fr.F(*brc) ^ brc.x[3]
 		lfsr.lfsrWithWorkMode()

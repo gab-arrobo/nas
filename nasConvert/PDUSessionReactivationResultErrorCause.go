@@ -9,7 +9,7 @@ func PDUSessionReactivationResultErrorCauseToBuf(errPduSessionId, errCause []uin
 	if errPduSessionId == nil || len(errPduSessionId) != len(errCause) {
 		return
 	}
-	for i := 0; i < len(errPduSessionId); i++ {
+	for i := range errPduSessionId {
 		buf = append(buf, errPduSessionId[i])
 		buf = append(buf, errCause[i])
 	}
